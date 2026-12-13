@@ -23,9 +23,9 @@ npx emulate --service microsoft
 Or programmatically:
 
 ```typescript
-import { createEmulator } from "emulate";
+import { createEmulator } from 'emulate'
 
-const microsoft = await createEmulator({ service: "microsoft", port: 4005 });
+const microsoft = await createEmulator({ service: 'microsoft', port: 4005 })
 // microsoft.url === 'http://localhost:4005'
 ```
 
@@ -39,35 +39,35 @@ MICROSOFT_EMULATOR_URL=http://localhost:4005
 
 ### URL Mapping
 
-| Real Microsoft URL                                                                  | Emulator URL                                                                    |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration`  | `$MICROSOFT_EMULATOR_URL/{tenant}/v2.0/.well-known/openid-configuration`        |
-| `https://login.microsoftonline.com/.well-known/openid-configuration`                | `$MICROSOFT_EMULATOR_URL/.well-known/openid-configuration`                      |
-| `https://login.microsoftonline.com/common/oauth2/v2.0/authorize`                    | `$MICROSOFT_EMULATOR_URL/oauth2/v2.0/authorize`                                 |
-| `https://login.microsoftonline.com/common/oauth2/v2.0/token`                        | `$MICROSOFT_EMULATOR_URL/oauth2/v2.0/token`                                     |
-| `https://login.microsoftonline.com/common/discovery/v2.0/keys`                      | `$MICROSOFT_EMULATOR_URL/discovery/v2.0/keys`                                   |
-| `https://login.botframework.com/v1/.well-known/openidconfiguration`                 | `$MICROSOFT_EMULATOR_URL/v1/.well-known/openidconfiguration`                    |
-| `https://login.botframework.com/v1/.well-known/keys`                                | `$MICROSOFT_EMULATOR_URL/v1/.well-known/keys`                                   |
-| `https://graph.microsoft.com/oidc/userinfo`                                         | `$MICROSOFT_EMULATOR_URL/oidc/userinfo`                                         |
-| `https://graph.microsoft.com/v1.0/me`                                               | `$MICROSOFT_EMULATOR_URL/v1.0/me`                                               |
-| `https://graph.microsoft.com/v1.0/me/mailFolders`                                   | `$MICROSOFT_EMULATOR_URL/v1.0/me/mailFolders`                                   |
+| Real Microsoft URL | Emulator URL |
+|--------------------|-------------|
+| `https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration` | `$MICROSOFT_EMULATOR_URL/{tenant}/v2.0/.well-known/openid-configuration` |
+| `https://login.microsoftonline.com/.well-known/openid-configuration` | `$MICROSOFT_EMULATOR_URL/.well-known/openid-configuration` |
+| `https://login.microsoftonline.com/common/oauth2/v2.0/authorize` | `$MICROSOFT_EMULATOR_URL/oauth2/v2.0/authorize` |
+| `https://login.microsoftonline.com/common/oauth2/v2.0/token` | `$MICROSOFT_EMULATOR_URL/oauth2/v2.0/token` |
+| `https://login.microsoftonline.com/common/discovery/v2.0/keys` | `$MICROSOFT_EMULATOR_URL/discovery/v2.0/keys` |
+| `https://login.botframework.com/v1/.well-known/openidconfiguration` | `$MICROSOFT_EMULATOR_URL/v1/.well-known/openidconfiguration` |
+| `https://login.botframework.com/v1/.well-known/keys` | `$MICROSOFT_EMULATOR_URL/v1/.well-known/keys` |
+| `https://graph.microsoft.com/oidc/userinfo` | `$MICROSOFT_EMULATOR_URL/oidc/userinfo` |
+| `https://graph.microsoft.com/v1.0/me` | `$MICROSOFT_EMULATOR_URL/v1.0/me` |
+| `https://graph.microsoft.com/v1.0/me/mailFolders` | `$MICROSOFT_EMULATOR_URL/v1.0/me/mailFolders` |
 | `https://graph.microsoft.com/v1.0/users/{id}/mailFolders/{folderId}/messages/delta` | `$MICROSOFT_EMULATOR_URL/v1.0/users/{id}/mailFolders/{folderId}/messages/delta` |
-| `https://graph.microsoft.com/v1.0/me/messages/{messageId}/$value`                   | `$MICROSOFT_EMULATOR_URL/v1.0/me/messages/{messageId}/$value`                   |
-| `https://graph.microsoft.com/v1.0/teams/...`                                        | `$MICROSOFT_EMULATOR_URL/v1.0/teams/...`                                        |
-| `https://graph.microsoft.com/v1.0/chats/...`                                        | `$MICROSOFT_EMULATOR_URL/v1.0/chats/...`                                        |
-| `https://smba.trafficmanager.net/teams/v3/conversations/...`                        | `$MICROSOFT_EMULATOR_URL/v3/conversations/...`                                  |
+| `https://graph.microsoft.com/v1.0/me/messages/{messageId}/$value` | `$MICROSOFT_EMULATOR_URL/v1.0/me/messages/{messageId}/$value` |
+| `https://graph.microsoft.com/v1.0/teams/...` | `$MICROSOFT_EMULATOR_URL/v1.0/teams/...` |
+| `https://graph.microsoft.com/v1.0/chats/...` | `$MICROSOFT_EMULATOR_URL/v1.0/chats/...` |
+| `https://smba.trafficmanager.net/teams/v3/conversations/...` | `$MICROSOFT_EMULATOR_URL/v3/conversations/...` |
 
 ### Auth.js / NextAuth.js
 
 ```typescript
-import MicrosoftEntraId from "@auth/core/providers/microsoft-entra-id";
+import MicrosoftEntraId from '@auth/core/providers/microsoft-entra-id'
 
 MicrosoftEntraId({
   clientId: process.env.MICROSOFT_CLIENT_ID,
   clientSecret: process.env.MICROSOFT_CLIENT_SECRET,
   authorization: {
     url: `${process.env.MICROSOFT_EMULATOR_URL}/oauth2/v2.0/authorize`,
-    params: { scope: "openid email profile User.Read" },
+    params: { scope: 'openid email profile User.Read' },
   },
   token: {
     url: `${process.env.MICROSOFT_EMULATOR_URL}/oauth2/v2.0/token`,
@@ -76,34 +76,31 @@ MicrosoftEntraId({
     url: `${process.env.MICROSOFT_EMULATOR_URL}/oidc/userinfo`,
   },
   issuer: process.env.MICROSOFT_EMULATOR_URL,
-});
+})
 ```
 
 ### Passport.js
 
 ```typescript
-import { OIDCStrategy } from "passport-azure-ad";
+import { OIDCStrategy } from 'passport-azure-ad'
 
-const MICROSOFT_URL = process.env.MICROSOFT_EMULATOR_URL ?? "https://login.microsoftonline.com";
+const MICROSOFT_URL = process.env.MICROSOFT_EMULATOR_URL ?? 'https://login.microsoftonline.com'
 
-new OIDCStrategy(
-  {
-    identityMetadata: `${MICROSOFT_URL}/.well-known/openid-configuration`,
-    clientID: process.env.MICROSOFT_CLIENT_ID,
-    clientSecret: process.env.MICROSOFT_CLIENT_SECRET,
-    redirectUrl: "http://localhost:3000/api/auth/callback/microsoft-entra-id",
-    responseType: "code",
-    responseMode: "query",
-    scope: ["openid", "email", "profile"],
-  },
-  verifyCallback,
-);
+new OIDCStrategy({
+  identityMetadata: `${MICROSOFT_URL}/.well-known/openid-configuration`,
+  clientID: process.env.MICROSOFT_CLIENT_ID,
+  clientSecret: process.env.MICROSOFT_CLIENT_SECRET,
+  redirectUrl: 'http://localhost:3000/api/auth/callback/microsoft-entra-id',
+  responseType: 'code',
+  responseMode: 'query',
+  scope: ['openid', 'email', 'profile'],
+}, verifyCallback)
 ```
 
 ### MSAL.js
 
 ```typescript
-import { ConfidentialClientApplication } from "@azure/msal-node";
+import { ConfidentialClientApplication } from '@azure/msal-node'
 
 const msalConfig = {
   auth: {
@@ -112,9 +109,9 @@ const msalConfig = {
     authority: process.env.MICROSOFT_EMULATOR_URL,
     knownAuthorities: [process.env.MICROSOFT_EMULATOR_URL],
   },
-};
+}
 
-const cca = new ConfidentialClientApplication(msalConfig);
+const cca = new ConfidentialClientApplication(msalConfig)
 ```
 
 ## Seed Config
@@ -226,16 +223,16 @@ nonce=random-nonce"
 
 Query parameters:
 
-| Param                   | Description                                               |
-| ----------------------- | --------------------------------------------------------- |
-| `client_id`             | OAuth client ID                                           |
-| `redirect_uri`          | Callback URL                                              |
-| `scope`                 | Space-separated scopes (`openid email profile User.Read`) |
-| `state`                 | Opaque state for CSRF protection                          |
-| `nonce`                 | Nonce for ID token (optional)                             |
-| `response_mode`         | `query` (default) or `form_post`                          |
-| `code_challenge`        | PKCE challenge (optional)                                 |
-| `code_challenge_method` | `plain` or `S256` (optional)                              |
+| Param | Description |
+|-------|-------------|
+| `client_id` | OAuth client ID |
+| `redirect_uri` | Callback URL |
+| `scope` | Space-separated scopes (`openid email profile User.Read`) |
+| `state` | Opaque state for CSRF protection |
+| `nonce` | Nonce for ID token (optional) |
+| `response_mode` | `query` (default) or `form_post` |
+| `code_challenge` | PKCE challenge (optional) |
+| `code_challenge_method` | `plain` or `S256` (optional) |
 
 ### Token Exchange
 
@@ -536,17 +533,17 @@ curl -X POST $MICROSOFT_URL/oauth2/v2.0/token \
 Libraries that support OIDC discovery can auto-configure from the discovery document:
 
 ```typescript
-import { Issuer } from "openid-client";
+import { Issuer } from 'openid-client'
 
 const microsoftIssuer = await Issuer.discover(
-  process.env.MICROSOFT_EMULATOR_URL ?? "https://login.microsoftonline.com/common/v2.0",
-);
+  process.env.MICROSOFT_EMULATOR_URL ?? 'https://login.microsoftonline.com/common/v2.0'
+)
 
 const client = new microsoftIssuer.Client({
   client_id: process.env.MICROSOFT_CLIENT_ID,
   client_secret: process.env.MICROSOFT_CLIENT_SECRET,
-  redirect_uris: ["http://localhost:3000/api/auth/callback/microsoft-entra-id"],
-});
+  redirect_uris: ['http://localhost:3000/api/auth/callback/microsoft-entra-id'],
+})
 ```
 
 ## Custom emulators alongside built-ins
